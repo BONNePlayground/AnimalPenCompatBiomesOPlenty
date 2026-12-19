@@ -23,5 +23,5 @@ public final class DebugModForge
     }
 
 
-    public static final String MOD_ID = "animal_pens_biomes_o_plenty_compat_debug";
+    public static final String MOD_ID = "animal_pens_compat_bop_debug";
 }
