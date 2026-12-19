@@ -7,13 +7,11 @@
 package lv.id.bonne.animalpen.compat.biomesoplenty.data;
 
 
-import java.util.function.Consumer;
-
 import lv.id.bonne.animalpen.AnimalPen;
 import lv.id.bonne.animalpen.compat.biomesoplenty.registry.VariantRegistry;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.recipes.FinishedRecipe;
 import net.minecraft.data.recipes.RecipeCategory;
+import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.world.item.Item;
@@ -31,7 +29,7 @@ public class ModRecipeProvider extends RecipeProvider
 
 
     @Override
-    protected void buildRecipes(Consumer<FinishedRecipe> consumer)
+    protected void buildRecipes(RecipeOutput consumer)
     {
         for (VariantRegistry value : VariantRegistry.values())
         {
@@ -40,7 +38,7 @@ public class ModRecipeProvider extends RecipeProvider
     }
 
 
-    private static void animalPen(Block pen, Item fence, Consumer<FinishedRecipe> consumer)
+    private static void animalPen(Block pen, Item fence, RecipeOutput consumer)
     {
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, pen).
             group("animal_pens").

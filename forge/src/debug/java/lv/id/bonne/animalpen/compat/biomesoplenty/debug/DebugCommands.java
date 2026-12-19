@@ -119,7 +119,7 @@ public final class DebugCommands
         }
 
         int count = row;
-        source.sendSuccess(Component.literal("Placed " + count + " animal pen variants in 4 rotations."), true);
+        source.sendSuccess(() -> Component.literal("Placed " + count + " animal pen variants in 4 rotations."), true);
 
         return count;
     }

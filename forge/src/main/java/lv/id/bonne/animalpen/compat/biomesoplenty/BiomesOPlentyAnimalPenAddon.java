@@ -27,9 +27,10 @@ public class BiomesOPlentyAnimalPenAddon implements AnimalPenAddon
         for (VariantRegistry variant : VariantRegistry.values())
         {
             registrar.registerPen(variant.getWoodType(),
-                () -> BlockBehaviour.Properties.of(variant.getMaterial(), variant.getColor()).
+                () -> BlockBehaviour.Properties.of().
+                    mapColor(variant.getColor()).
                     strength(1.0F).
-                    sound(variant.getSound()).
+                    sound(variant.getWoodType().soundType()).
                     noOcclusion());
         }
     }

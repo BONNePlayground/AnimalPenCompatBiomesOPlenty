@@ -13,33 +13,33 @@ import lv.id.bonne.animalpen.registries.AnimalPenBlockRegistry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.properties.WoodType;
-import net.minecraft.world.level.material.Material;
-import net.minecraft.world.level.material.MaterialColor;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraftforge.registries.ForgeRegistries;
 
 
 /**
- * Every Biomes O' Plenty wood that has a fence. Map colors are the ones Biomes O' Plenty gives its planks.
- * Planks and fences are looked up by id, so this class only touches Biomes O' Plenty's wood types.
+ * Every Biomes O' Plenty wood that has a fence (Biomes O' Plenty 18.2 for 1.20.2 has no cherry and no empyreal).
+ * Map colors are the ones Biomes O' Plenty gives its planks. Planks and fences are looked up by id, so this class
+ * only touches Biomes O' Plenty's wood types.
  */
 public enum VariantRegistry
 {
-    FIR(BOPWoodTypes.FIR, MaterialColor.TERRACOTTA_WHITE),
-    REDWOOD(BOPWoodTypes.REDWOOD, MaterialColor.TERRACOTTA_ORANGE),
-    CHERRY(BOPWoodTypes.CHERRY, MaterialColor.COLOR_RED),
-    MAHOGANY(BOPWoodTypes.MAHOGANY, MaterialColor.TERRACOTTA_PINK),
-    JACARANDA(BOPWoodTypes.JACARANDA, MaterialColor.TERRACOTTA_WHITE),
-    PALM(BOPWoodTypes.PALM, MaterialColor.TERRACOTTA_YELLOW),
-    WILLOW(BOPWoodTypes.WILLOW, MaterialColor.TERRACOTTA_LIGHT_GREEN),
-    DEAD(BOPWoodTypes.DEAD, MaterialColor.STONE),
-    MAGIC(BOPWoodTypes.MAGIC, MaterialColor.COLOR_BLUE),
-    UMBRAN(BOPWoodTypes.UMBRAN, MaterialColor.TERRACOTTA_BLUE),
-    HELLBARK(BOPWoodTypes.HELLBARK, MaterialColor.TERRACOTTA_GRAY);
+    FIR(BOPWoodTypes.FIR, MapColor.TERRACOTTA_WHITE),
+    PINE(BOPWoodTypes.PINE, MapColor.TERRACOTTA_LIGHT_GREEN),
+    MAPLE(BOPWoodTypes.MAPLE, MapColor.DIRT),
+    REDWOOD(BOPWoodTypes.REDWOOD, MapColor.CRIMSON_NYLIUM),
+    MAHOGANY(BOPWoodTypes.MAHOGANY, MapColor.TERRACOTTA_MAGENTA),
+    JACARANDA(BOPWoodTypes.JACARANDA, MapColor.QUARTZ),
+    PALM(BOPWoodTypes.PALM, MapColor.TERRACOTTA_YELLOW),
+    WILLOW(BOPWoodTypes.WILLOW, MapColor.TERRACOTTA_LIGHT_GREEN),
+    DEAD(BOPWoodTypes.DEAD, MapColor.STONE),
+    MAGIC(BOPWoodTypes.MAGIC, MapColor.COLOR_BLUE),
+    UMBRAN(BOPWoodTypes.UMBRAN, MapColor.TERRACOTTA_BLUE),
+    HELLBARK(BOPWoodTypes.HELLBARK, MapColor.TERRACOTTA_GRAY);
 
 
-    VariantRegistry(WoodType woodType, MaterialColor woodColor)
+    VariantRegistry(WoodType woodType, MapColor woodColor)
     {
         this.woodType = woodType;
         this.woodColor = woodColor;
@@ -84,19 +84,19 @@ public enum VariantRegistry
 
     public ResourceLocation getPlanksId()
     {
-        return ResourceLocation.fromNamespaceAndPath(AnimalPenCompatBiomesOPlenty.BIOMES_O_PLENTY, this.getWoodName() + "_planks");
+        return new ResourceLocation(AnimalPenCompatBiomesOPlenty.BIOMES_O_PLENTY, this.getWoodName() + "_planks");
     }
 
 
     public ResourceLocation getFenceId()
     {
-        return ResourceLocation.fromNamespaceAndPath(AnimalPenCompatBiomesOPlenty.BIOMES_O_PLENTY, this.getWoodName() + "_fence");
+        return new ResourceLocation(AnimalPenCompatBiomesOPlenty.BIOMES_O_PLENTY, this.getWoodName() + "_fence");
     }
 
 
     public ResourceLocation getPlanksTexture()
     {
-        return ResourceLocation.fromNamespaceAndPath(AnimalPenCompatBiomesOPlenty.BIOMES_O_PLENTY,
+        return new ResourceLocation(AnimalPenCompatBiomesOPlenty.BIOMES_O_PLENTY,
             "block/" + this.getWoodName() + "_planks");
     }
 
@@ -122,21 +122,9 @@ public enum VariantRegistry
     }
 
 
-    public Material getMaterial()
-    {
-        return Material.WOOD;
-    }
-
-
-    public MaterialColor getColor()
+    public MapColor getColor()
     {
         return this.woodColor;
-    }
-
-
-    public SoundType getSound()
-    {
-        return SoundType.WOOD;
     }
 
 
@@ -154,5 +142,5 @@ public enum VariantRegistry
 
     private final WoodType woodType;
 
-    private final MaterialColor woodColor;
+    private final MapColor woodColor;
 }
