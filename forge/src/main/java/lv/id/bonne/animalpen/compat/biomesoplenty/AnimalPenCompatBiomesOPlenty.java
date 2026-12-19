@@ -30,7 +30,7 @@ public class AnimalPenCompatBiomesOPlenty
     }
 
 
-    public final static String MOD_ID = "animal_pens_biomes_o_plenty_compat";
+    public final static String MOD_ID = "animal_pens_compat_bop";
 
     /**
      * Biomes O' Plenty namespace.
