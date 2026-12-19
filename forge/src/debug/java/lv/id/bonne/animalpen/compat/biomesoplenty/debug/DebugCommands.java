@@ -138,7 +138,7 @@ public final class DebugCommands
     }
 
 
-    public static final String MOD_ID = "animal_pens_biomes_o_plenty_compat_debug";
+    public static final String MOD_ID = "animal_pens_compat_bop_debug";
 
     private static final Direction[] ROTATIONS =
         { Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST };
