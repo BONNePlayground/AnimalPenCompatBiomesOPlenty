@@ -39,17 +39,14 @@ public class ModLootTableProvider extends JsonFileProvider
             JsonArray entries = new JsonArray();
             entries.add(entry);
 
+            // Since 26.3 a pool has one `condition` object with a `type`, not a `conditions` list.
             JsonObject condition = new JsonObject();
-            condition.addProperty("condition", "minecraft:survives_explosion");
-
-            JsonArray conditions = new JsonArray();
-            conditions.add(condition);
+            condition.addProperty("type", "minecraft:survives_explosion");
 
             JsonObject pool = new JsonObject();
-            pool.addProperty("rolls", 1.0);
-            pool.addProperty("bonus_rolls", 0.0);
+            pool.addProperty("rolls", 1);
             pool.add("entries", entries);
-            pool.add("conditions", conditions);
+            pool.add("condition", condition);
 
             JsonArray pools = new JsonArray();
             pools.add(pool);

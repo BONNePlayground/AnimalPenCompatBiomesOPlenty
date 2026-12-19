@@ -83,8 +83,9 @@ public class ModRecipeProvider extends JsonFileProvider
         hasCage.addProperty("trigger", "minecraft:inventory_changed");
         hasCage.add("conditions", hasCageConditions);
 
+        // Since 26.3 the recipe_unlocked trigger takes `recipes` (one id or a list) instead of `recipe`.
         JsonObject hasRecipeConditions = new JsonObject();
-        hasRecipeConditions.addProperty("recipe", recipeId.toString());
+        hasRecipeConditions.addProperty("recipes", recipeId.toString());
 
         JsonObject hasRecipe = new JsonObject();
         hasRecipe.addProperty("trigger", "minecraft:recipe_unlocked");
