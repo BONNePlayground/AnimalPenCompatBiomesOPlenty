@@ -20,9 +20,9 @@ import net.minecraft.resources.ResourceLocation;
 
 
 /**
- * Generates block states, block models and item models in the Animal Pen 2.6 layout: every pen model is
- * {@code block/animal_pen/<wood>} with parent {@code animal_pen:block/animal_pen/base} and the {@code plank}
- * texture, and the block state is a multipart that adds the farmland and hay bale decoration models.
+ * Generates block states, block models, item models and item model definitions in the Animal Pen 2.6 layout:
+ * every pen model is {@code block/animal_pen/<wood>} with parent {@code animal_pen:block/animal_pen/base} and the
+ * {@code plank} texture, and the block state is a multipart that adds the farmland and hay bale decoration models.
  */
 public class ModModelProvider extends JsonFileProvider
 {
@@ -50,13 +50,22 @@ public class ModModelProvider extends JsonFileProvider
             this.assets(variant.getLoader(), "models", model, blockModel);
 
             // Item model
+            ResourceLocation itemModelId = AnimalPenCompatBiomesOPlenty.resourceOf(variant.getItemName());
+
             JsonObject itemModel = new JsonObject();
             itemModel.addProperty("parent", model.toString());
 
-            this.assets(variant.getLoader(),
-                "models",
-                AnimalPenCompatBiomesOPlenty.resourceOf(variant.getItemName()),
-                itemModel);
+            this.assets(variant.getLoader(), "models", itemModelId, itemModel);
+
+            // Item model definition (since 1.21.4), which points the item at its model.
+            JsonObject itemModelReference = new JsonObject();
+            itemModelReference.addProperty("type", "minecraft:model");
+            itemModelReference.addProperty("model", itemModelId.toString());
+
+            JsonObject itemDefinition = new JsonObject();
+            itemDefinition.add("model", itemModelReference);
+
+            this.assets(variant.getLoader(), "items", variant.getPenId(), itemDefinition);
 
             // Block state
             this.assets(variant.getLoader(), "blockstates", variant.getPenId(), penState(model));
