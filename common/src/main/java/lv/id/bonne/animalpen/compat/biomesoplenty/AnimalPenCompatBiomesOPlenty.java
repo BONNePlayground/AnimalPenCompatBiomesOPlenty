@@ -30,7 +30,7 @@ public final class AnimalPenCompatBiomesOPlenty
     }
 
 
-    public static final String MOD_ID = "animal_pens_biomes_o_plenty_compat";
+    public static final String MOD_ID = "animal_pens_compat_bop";
 
     /**
      * Namespace of Biomes O' Plenty blocks and textures. It is the same on both loaders.
