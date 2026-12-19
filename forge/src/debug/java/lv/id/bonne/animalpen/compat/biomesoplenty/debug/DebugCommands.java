@@ -16,6 +16,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.TextComponent;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -23,6 +24,7 @@ import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -33,8 +35,8 @@ import net.minecraftforge.fml.common.Mod;
  * It is its own mod in the {@code debug} source set, which dev runs load and the published jar never contains.
  * <p>
  * {@code /animal_pens_debug biomesoplenty pens} builds, starting next to the player, one row per wood
- * variant: the pen in all four rotations, each standing on that variant's planks, followed by a chest holding
- * the pen item.
+ * variant: the pen in all four rotations, each standing on that variant's planks, followed by the pen item
+ * dropped on the same planks. After the last row, one chest holds every pen item.
  */
 @Mod(DebugCommands.MOD_ID)
 public final class DebugCommands
@@ -87,16 +89,33 @@ public final class DebugCommands
                 column++;
             }
 
-            BlockPos chestBase = rowStart.offset(column * SPACING, 0, 0);
-            placeOnPlanks(level, chestBase, variant,
-                Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.SOUTH));
+            // The pen item lies on the variant's planks at the end of the row.
+            BlockPos itemBase = rowStart.offset(column * SPACING, 0, 0);
+            placeOnPlanks(level, itemBase, variant, Blocks.AIR.defaultBlockState());
 
-            if (level.getBlockEntity(chestBase.above()) instanceof ChestBlockEntity chest)
-            {
-                chest.setItem(0, new ItemStack(variant.getPen().asItem()));
-            }
+            ItemEntity item = new ItemEntity(level,
+                itemBase.getX() + 0.5, itemBase.getY() + 1, itemBase.getZ() + 0.5,
+                new ItemStack(variant.getPen().asItem()));
+            item.setDeltaMovement(Vec3.ZERO);
+            level.addFreshEntity(item);
 
             row++;
+        }
+
+        // One chest after the last row with every pen item.
+        BlockPos chestPos = origin.offset(0, 0, row * SPACING);
+        level.setBlock(chestPos, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.SOUTH),
+            Block.UPDATE_ALL);
+        level.setBlock(chestPos.above(), Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+
+        if (level.getBlockEntity(chestPos) instanceof ChestBlockEntity chest)
+        {
+            int slot = 0;
+
+            for (VariantRegistry variant : VariantRegistry.values())
+            {
+                chest.setItem(slot++, new ItemStack(variant.getPen().asItem()));
+            }
         }
 
         int count = row;
