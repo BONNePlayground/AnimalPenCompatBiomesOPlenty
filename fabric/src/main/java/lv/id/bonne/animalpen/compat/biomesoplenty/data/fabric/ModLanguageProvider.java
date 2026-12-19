@@ -36,6 +36,12 @@ public class ModLanguageProvider extends JsonFileProvider
             lang.addProperty("block." + AnimalPenCompatBiomesOPlenty.MOD_ID + "." + variant.getName(), "Animal Pen");
         }
 
+        // Since 1.21.2 block items use their own "item." key instead of the block's key.
+        for (VariantRegistry variant : VariantRegistry.values())
+        {
+            lang.addProperty("item." + AnimalPenCompatBiomesOPlenty.MOD_ID + "." + variant.getName(), "Animal Pen");
+        }
+
         this.assets(VariantRegistry.Loader.BOTH, "lang", AnimalPenCompatBiomesOPlenty.resourceOf("en_us"), lang);
     }
 }
