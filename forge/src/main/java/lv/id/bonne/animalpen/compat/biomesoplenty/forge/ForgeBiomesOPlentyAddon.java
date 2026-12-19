@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.state.properties.WoodType;
 
 /**
  * Forge Animal Pen addon. Animal Pen finds it by the {@link AnimalPenPlugin} annotation.
- * Biomes O' Plenty 19.0.0.96 for Forge has the same 13 woods with fences as for Fabric.
+ * Biomes O' Plenty 18.3 for Forge has 12 woods with fences: all of Fabric's but empyreal.
  */
 @AnimalPenPlugin
 public class ForgeBiomesOPlentyAddon extends BiomesOPlentyAnimalPenAddon
@@ -41,7 +41,6 @@ public class ForgeBiomesOPlentyAddon extends BiomesOPlentyAnimalPenAddon
         woodTypes.put(VariantRegistry.MAGIC, BOPWoodTypes.MAGIC);
         woodTypes.put(VariantRegistry.UMBRAN, BOPWoodTypes.UMBRAN);
         woodTypes.put(VariantRegistry.HELLBARK, BOPWoodTypes.HELLBARK);
-        woodTypes.put(VariantRegistry.EMPYREAL, BOPWoodTypes.EMPYREAL);
 
         return woodTypes;
     }

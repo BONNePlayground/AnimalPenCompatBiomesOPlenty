@@ -81,8 +81,8 @@ dependencies {
     runtimeOnly "io.github.llamalad7:mixinextras-forge:0.5.4"
 
     modImplementation "maven.modrinth:biomes-o-plenty:${rootProject.forge_biomes_o_plenty}"
+    // Biomes O' Plenty 18.3 for Forge needs no GlitchCore.
     modRuntimeOnly "maven.modrinth:terrablender:${rootProject.forge_terrablender}"
-    modRuntimeOnly "maven.modrinth:glitchcore:${rootProject.forge_glitchcore}"
 
     common(project(path: ':common', configuration: 'namedElements')) { transitive false }
     shadowBundle project(path: ':common', configuration: 'transformProductionForge')
@@ -96,7 +96,7 @@ processResources {
             minecraft_version: rootProject.minecraft_version,
             forge_loader_version_range: rootProject.forge_loader_version_range,
             architectury_api_version: rootProject.architectury_api_version,
-            biomes_o_plenty_version: rootProject.biomes_o_plenty_version,
+            biomes_o_plenty_version: rootProject.forge_biomes_o_plenty_version,
     ]
 
     inputs.properties replaceProperties

@@ -108,7 +108,7 @@ processResources {
             mod_description: rootProject.mod_description, minecraft_version: rootProject.minecraft_version,
             fabric_loader_version: rootProject.fabric_loader_version,
             architectury_api_version: rootProject.architectury_api_version,
-            biomes_o_plenty_version: rootProject.biomes_o_plenty_version,
+            biomes_o_plenty_version: rootProject.fabric_biomes_o_plenty_version,
     ]
 
     inputs.properties replaceProperties
