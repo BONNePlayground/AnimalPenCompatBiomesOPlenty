@@ -9,7 +9,7 @@ package lv.id.bonne.animalpen.compat.biomesoplenty.data;
 
 import lv.id.bonne.animalpen.compat.biomesoplenty.AnimalPenCompatBiomesOPlenty;
 import lv.id.bonne.animalpen.compat.biomesoplenty.registry.VariantRegistry;
-import net.minecraft.data.DataGenerator;
+import net.minecraft.data.PackOutput;
 import net.minecraftforge.common.data.LanguageProvider;
 
 
@@ -18,7 +18,7 @@ import net.minecraftforge.common.data.LanguageProvider;
  */
 public class ModLanguageProvider extends LanguageProvider
 {
-    public ModLanguageProvider(DataGenerator output)
+    public ModLanguageProvider(PackOutput output)
     {
         super(output, AnimalPenCompatBiomesOPlenty.MOD_ID, "en_us");
     }

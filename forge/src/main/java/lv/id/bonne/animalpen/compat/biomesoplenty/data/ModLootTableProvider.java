@@ -7,53 +7,47 @@
 package lv.id.bonne.animalpen.compat.biomesoplenty.data;
 
 
-import com.mojang.datafixers.util.Pair;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Map;
-import java.util.function.BiConsumer;
-import java.util.function.Consumer;
-import java.util.function.Supplier;
+import java.util.Set;
 
 import lv.id.bonne.animalpen.compat.biomesoplenty.registry.VariantRegistry;
-import net.minecraft.data.DataGenerator;
-import net.minecraft.data.loot.BlockLoot;
+import net.minecraft.data.PackOutput;
+import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.data.loot.LootTableProvider;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.storage.loot.LootTable;
-import net.minecraft.world.level.storage.loot.LootTables;
-import net.minecraft.world.level.storage.loot.ValidationContext;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParamSet;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 
 
-public class ModLootTableProvider extends LootTableProvider
+/**
+ * Every pen drops itself.
+ */
+public final class ModLootTableProvider
 {
-    public ModLootTableProvider(DataGenerator arg)
+    private ModLootTableProvider()
     {
-        super(arg);
     }
 
 
-    @Override
-    protected List<Pair<Supplier<Consumer<BiConsumer<ResourceLocation, LootTable.Builder>>>, LootContextParamSet>> getTables()
+    public static LootTableProvider create(PackOutput output)
     {
-        return List.of(Pair.of(ModBlockLootProvider::new, LootContextParamSets.BLOCK));
+        return new LootTableProvider(output,
+            Set.of(),
+            List.of(new LootTableProvider.SubProviderEntry(ModBlockLootProvider::new, LootContextParamSets.BLOCK)));
     }
 
 
-    @Override
-    protected void validate(Map<ResourceLocation, LootTable> tables, ValidationContext ctx)
+    public static class ModBlockLootProvider extends BlockLootSubProvider
     {
-        tables.forEach((name, table) -> LootTables.validate(ctx, name, table));
-    }
+        public ModBlockLootProvider()
+        {
+            super(Set.of(), FeatureFlags.REGISTRY.allFlags());
+        }
 
 
-    public static class ModBlockLootProvider extends BlockLoot
-    {
         @Override
-        protected void addTables()
+        protected void generate()
         {
             this.getKnownBlocks().forEach(this::dropSelf);
         }

@@ -12,7 +12,7 @@ import lv.id.bonne.animalpen.blocks.AnimalPenBlock;
 import lv.id.bonne.animalpen.compat.biomesoplenty.AnimalPenCompatBiomesOPlenty;
 import lv.id.bonne.animalpen.compat.biomesoplenty.registry.VariantRegistry;
 import net.minecraft.core.Direction;
-import net.minecraft.data.DataGenerator;
+import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.world.level.block.Block;
@@ -29,7 +29,7 @@ import net.minecraftforge.common.data.ExistingFileHelper;
  */
 public class ModBlockStateProvider extends BlockStateProvider
 {
-    public ModBlockStateProvider(DataGenerator output, ExistingFileHelper exFileHelper)
+    public ModBlockStateProvider(PackOutput output, ExistingFileHelper exFileHelper)
     {
         super(output, AnimalPenCompatBiomesOPlenty.MOD_ID, exFileHelper);
         this.existingFileHelper = exFileHelper;

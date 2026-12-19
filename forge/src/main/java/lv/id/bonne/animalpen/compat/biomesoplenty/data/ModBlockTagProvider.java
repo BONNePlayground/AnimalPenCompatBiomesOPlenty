@@ -9,33 +9,35 @@ package lv.id.bonne.animalpen.compat.biomesoplenty.data;
 
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Arrays;
+import java.util.concurrent.CompletableFuture;
 
 import lv.id.bonne.animalpen.compat.biomesoplenty.AnimalPenCompatBiomesOPlenty;
 import lv.id.bonne.animalpen.compat.biomesoplenty.registry.VariantRegistry;
 import lv.id.bonne.animalpen.registries.AnimalPenTags;
-import net.minecraft.data.DataGenerator;
-import net.minecraft.data.tags.BlockTagsProvider;
-import net.minecraft.world.level.block.Block;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.PackOutput;
+import net.minecraftforge.common.data.BlockTagsProvider;
 import net.minecraftforge.common.data.ExistingFileHelper;
 
 
 public class ModBlockTagProvider extends BlockTagsProvider
 {
-    public ModBlockTagProvider(DataGenerator arg,
+    public ModBlockTagProvider(PackOutput output,
+        CompletableFuture<HolderLookup.Provider> lookup,
         @Nullable ExistingFileHelper existingFileHelper)
     {
-        super(arg, AnimalPenCompatBiomesOPlenty.MOD_ID, existingFileHelper);
+        super(output, lookup, AnimalPenCompatBiomesOPlenty.MOD_ID, existingFileHelper);
     }
 
 
     @Override
-    protected void addTags()
+    protected void addTags(HolderLookup.Provider provider)
     {
-        TagAppender<Block> tag = this.tag(AnimalPenTags.ANIMAL_PEN_BLOCKS);
+        var tag = this.tag(AnimalPenTags.ANIMAL_PEN_BLOCKS);
 
-        Arrays.stream(VariantRegistry.values()).
-            map(VariantRegistry::getPen).
-            forEach(tag::add);
+        for (VariantRegistry variant : VariantRegistry.values())
+        {
+            tag.add(variant.getPen());
+        }
     }
 }
