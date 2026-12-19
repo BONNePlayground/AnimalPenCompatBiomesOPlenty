@@ -7,7 +7,7 @@
 package lv.id.bonne.animalpen.compat.biomesoplenty;
 
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 
 /**
@@ -24,9 +24,9 @@ public final class AnimalPenCompatBiomesOPlenty
     /**
      * Returns an id in this mod's namespace.
      */
-    public static ResourceLocation resourceOf(String path)
+    public static Identifier resourceOf(String path)
     {
-        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+        return Identifier.fromNamespaceAndPath(MOD_ID, path);
     }
 
 

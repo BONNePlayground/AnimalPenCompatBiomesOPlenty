@@ -14,7 +14,7 @@ import lv.id.bonne.animalpen.AnimalPen;
 import lv.id.bonne.animalpen.compat.biomesoplenty.AnimalPenCompatBiomesOPlenty;
 import lv.id.bonne.animalpen.compat.biomesoplenty.registry.VariantRegistry;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 
 /**
@@ -34,7 +34,7 @@ public class ModRecipeProvider extends JsonFileProvider
     {
         for (VariantRegistry variant : VariantRegistry.values())
         {
-            ResourceLocation recipeId = variant.getPenId();
+            Identifier recipeId = variant.getPenId();
 
             this.data(variant.getLoader(), "recipe", recipeId, recipe(variant));
             this.data(variant.getLoader(),
@@ -68,7 +68,7 @@ public class ModRecipeProvider extends JsonFileProvider
     }
 
 
-    private static JsonObject advancement(ResourceLocation recipeId)
+    private static JsonObject advancement(Identifier recipeId)
     {
         JsonObject itemPredicate = new JsonObject();
         itemPredicate.add("items", array(ANIMAL_CAGE.toString()));
@@ -110,5 +110,5 @@ public class ModRecipeProvider extends JsonFileProvider
     }
 
 
-    private static final ResourceLocation ANIMAL_CAGE = AnimalPen.resourceOf("animal_cage");
+    private static final Identifier ANIMAL_CAGE = AnimalPen.resourceOf("animal_cage");
 }

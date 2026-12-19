@@ -18,7 +18,7 @@ import lv.id.bonne.animalpen.compat.biomesoplenty.registry.VariantRegistry;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 
 /**
@@ -62,7 +62,7 @@ public abstract class JsonFileProvider implements DataProvider
      *
      * @param loader Loaders that ship the file, see {@link #folder}.
      */
-    protected void assets(VariantRegistry.Loader loader, String kind, ResourceLocation id, JsonElement json)
+    protected void assets(VariantRegistry.Loader loader, String kind, Identifier id, JsonElement json)
     {
         this.add(loader, "assets", kind, id, json);
     }
@@ -73,7 +73,7 @@ public abstract class JsonFileProvider implements DataProvider
      *
      * @param loader Loaders that ship the file, see {@link #folder}.
      */
-    protected void data(VariantRegistry.Loader loader, String kind, ResourceLocation id, JsonElement json)
+    protected void data(VariantRegistry.Loader loader, String kind, Identifier id, JsonElement json)
     {
         this.add(loader, "data", kind, id, json);
     }
@@ -99,7 +99,7 @@ public abstract class JsonFileProvider implements DataProvider
     }
 
 
-    private void add(VariantRegistry.Loader loader, String pack, String kind, ResourceLocation id, JsonElement json)
+    private void add(VariantRegistry.Loader loader, String pack, String kind, Identifier id, JsonElement json)
     {
         Path path = this.folder(loader).
             resolve(pack).

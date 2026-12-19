@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.state.properties.WoodType;
 
 /**
  * Fabric Animal Pen addon. Animal Pen finds it by the {@code animal_pen} entrypoint in {@code fabric.mod.json}.
- * Biomes O' Plenty for 1.21.9 and 1.21.10 on Fabric has the same 14 woods with fences as for NeoForge.
+ * Biomes O' Plenty 21.11 for Fabric has the same 14 woods with fences as for NeoForge.
  */
 public class FabricBiomesOPlentyAddon extends BiomesOPlentyAnimalPenAddon
 {

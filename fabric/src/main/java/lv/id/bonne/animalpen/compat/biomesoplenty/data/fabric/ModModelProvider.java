@@ -16,7 +16,7 @@ import lv.id.bonne.animalpen.compat.biomesoplenty.AnimalPenCompatBiomesOPlenty;
 import lv.id.bonne.animalpen.compat.biomesoplenty.registry.VariantRegistry;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 
 /**
@@ -37,7 +37,7 @@ public class ModModelProvider extends JsonFileProvider
     {
         for (VariantRegistry variant : VariantRegistry.values())
         {
-            ResourceLocation model = AnimalPenCompatBiomesOPlenty.resourceOf(variant.getModelName());
+            Identifier model = AnimalPenCompatBiomesOPlenty.resourceOf(variant.getModelName());
 
             // Block model
             JsonObject textures = new JsonObject();
@@ -50,7 +50,7 @@ public class ModModelProvider extends JsonFileProvider
             this.assets(variant.getLoader(), "models", model, blockModel);
 
             // Item model
-            ResourceLocation itemModelId = AnimalPenCompatBiomesOPlenty.resourceOf(variant.getItemName());
+            Identifier itemModelId = AnimalPenCompatBiomesOPlenty.resourceOf(variant.getItemName());
 
             JsonObject itemModel = new JsonObject();
             itemModel.addProperty("parent", model.toString());
@@ -76,7 +76,7 @@ public class ModModelProvider extends JsonFileProvider
     /**
      * Returns the multipart block state with the pen model and its decoration models for every facing direction.
      */
-    private static JsonObject penState(ResourceLocation model)
+    private static JsonObject penState(Identifier model)
     {
         JsonArray multipart = new JsonArray();
 
@@ -96,7 +96,7 @@ public class ModModelProvider extends JsonFileProvider
     }
 
 
-    private static JsonObject part(ResourceLocation model,
+    private static JsonObject part(Identifier model,
         int rotation,
         Direction direction,
         AnimalPenBlock.Decoration decoration)
@@ -126,9 +126,9 @@ public class ModModelProvider extends JsonFileProvider
     }
 
 
-    private static final ResourceLocation BASE_MODEL = AnimalPen.resourceOf("block/animal_pen/base");
+    private static final Identifier BASE_MODEL = AnimalPen.resourceOf("block/animal_pen/base");
 
-    private static final ResourceLocation FARM_MODEL = AnimalPen.resourceOf("block/animal_pen/decoration/farm");
+    private static final Identifier FARM_MODEL = AnimalPen.resourceOf("block/animal_pen/decoration/farm");
 
-    private static final ResourceLocation HAY_MODEL = AnimalPen.resourceOf("block/animal_pen/decoration/hay");
+    private static final Identifier HAY_MODEL = AnimalPen.resourceOf("block/animal_pen/decoration/hay");
 }

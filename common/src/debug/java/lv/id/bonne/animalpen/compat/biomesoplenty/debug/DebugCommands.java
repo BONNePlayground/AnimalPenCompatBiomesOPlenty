@@ -63,7 +63,7 @@ public final class DebugCommands
     private static void register(CommandDispatcher<CommandSourceStack> dispatcher)
     {
         dispatcher.register(Commands.literal("animal_pens_debug").
-            requires(source -> source.hasPermission(2)).
+            requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).
             then(Commands.literal("biomesoplenty").
                 then(Commands.literal("pens").
                     executes(context -> placePens(context.getSource())))));
