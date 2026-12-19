@@ -1,12 +1,7 @@
 plugins {
-    id 'com.gradleup.shadow'
+    id 'net.neoforged.moddev'
     id 'com.modrinth.minotaur'
     id 'net.darkhax.curseforgegradle'
-}
-
-architectury {
-    platformSetupLoomIde()
-    neoForge()
 }
 
 // Dev-only code (the `/animal_pens_debug biomesoplenty` command) is its own mod in its own source set.
@@ -14,8 +9,16 @@ architectury {
 // so nothing from the debug source set is ever published.
 sourceSets {
     main {
-        // Generated files of woods that only Biomes O' Plenty for NeoForge has.
-        resources.srcDir rootProject.generatedResources.neoforge
+        java.srcDir rootProject.file('common/src/main/java')
+        resources {
+            srcDir rootProject.file('common/src/main/resources')
+            // Written by `gradlew :fabric:runDatagen`, git-ignored. Files for both loaders.
+            srcDir rootProject.generatedResources.common
+            // Generated files of woods that only Biomes O' Plenty for NeoForge has.
+            srcDir rootProject.generatedResources.neoforge
+            // Datagen cache, the datagen output folder is the common one.
+            exclude '.cache/**'
+        }
     }
     debug {
         java.srcDir rootProject.file('common/src/debug/java')
@@ -26,10 +29,10 @@ sourceSets {
 
 def modId = rootProject.mod_id
 
-loom {
+neoForge {
+    version = rootProject.neoforge_version
+
     mods {
-        // Common classes reach dev runs through the `common` configuration (Architectury Transformer); adding
-        // common's source set here too puts its packages into two modules, which NeoForge refuses to load.
         register(modId) {
             sourceSet sourceSets.main
         }
@@ -41,55 +44,30 @@ loom {
     runs {
         client {
             client()
-            source sourceSets.debug
-            programArg("--username=Dev")
-            runDir("run/client")
+            sourceSet = sourceSets.debug
+            programArguments.addAll '--username', 'Dev'
+            gameDirectory = project.file('run/client')
         }
 
         server {
             server()
-            source sourceSets.debug
-            runDir("run/server")
+            sourceSet = sourceSets.debug
+            gameDirectory = project.file('run/server')
         }
     }
 }
 
 configurations {
-    common {
-        canBeResolved = true
-        canBeConsumed = false
-    }
-    compileClasspath.extendsFrom common
-    runtimeClasspath.extendsFrom common
-    developmentNeoForge.extendsFrom common
-
-    // Files in this configuration will be bundled into the mod jar using the Shadow plugin.
-    shadowBundle {
-        canBeResolved = true
-        canBeConsumed = false
-    }
-}
-
-repositories {
-    maven {
-        name = 'NeoForged'
-        url = 'https://maven.neoforged.net/releases'
-    }
+    debugImplementation.extendsFrom implementation
+    debugRuntimeOnly.extendsFrom runtimeOnly
 }
 
 dependencies {
-    neoForge "net.neoforged:neoforge:$rootProject.neoforge_version"
+    implementation "maven.modrinth:animalpens:${rootProject.neoforge_animal_pen}"
 
-    modImplementation "dev.architectury:architectury-neoforge:$rootProject.architectury_api_version"
-
-    modImplementation "curse.maven:animal-pens-1206722:${rootProject.neoforge_animal_pen}"
-
-    modImplementation "maven.modrinth:biomes-o-plenty:${rootProject.neoforge_biomes_o_plenty}"
-    modRuntimeOnly "maven.modrinth:terrablender:${rootProject.neoforge_terrablender}"
-    modRuntimeOnly "maven.modrinth:glitchcore:${rootProject.neoforge_glitchcore}"
-
-    common(project(path: ':common', configuration: 'namedElements')) { transitive false }
-    shadowBundle project(path: ':common', configuration: 'transformProductionNeoForge')
+    implementation "maven.modrinth:biomes-o-plenty:${rootProject.neoforge_biomes_o_plenty}"
+    runtimeOnly "maven.modrinth:terrablender:${rootProject.neoforge_terrablender}"
+    runtimeOnly "maven.modrinth:glitchcore:${rootProject.neoforge_glitchcore}"
 }
 
 processResources {
@@ -109,20 +87,12 @@ processResources {
     }
 }
 
-shadowJar {
-    configurations = [project.configurations.shadowBundle]
-    archiveClassifier = 'dev-shadow'
-
-
+jar {
     doFirst {
         if (!rootProject.generatedResources.common.exists()) {
             throw new GradleException("Generated resources are missing. Run `gradlew :fabric:runDatagen` first.")
         }
     }
-}
-
-remapJar {
-    input.set shadowJar.archiveFile
 }
 
 
@@ -138,7 +108,7 @@ modrinth {
     versionType = "release"
     // Required on both the client and the server.
     environment = "client_and_server"
-    uploadFile = remapJar
+    uploadFile = jar
     gameVersions = rootProject.publish_game_versions.split(',').toList()
     loaders = ["neoforge"]
     dependencies {
@@ -163,7 +133,7 @@ tasks.modrinth.dependsOn(tasks.modrinthSyncBody)
 import net.darkhax.curseforgegradle.TaskPublishCurseForge
 
 tasks.register('curseforge', TaskPublishCurseForge) {
-    dependsOn(remapJar)
+    dependsOn(jar)
     apiToken = System.getenv("CURSEFORGE_TOKEN")
 
     doFirst {
@@ -172,7 +142,7 @@ tasks.register('curseforge', TaskPublishCurseForge) {
         }
     }
 
-    def mainFile = upload((rootProject.curseforge_project_id ?: "0") as int, remapJar)
+    def mainFile = upload((rootProject.curseforge_project_id ?: "0") as int, jar)
 
     mainFile.displayName = "${rootProject.mod_id}-neoforge-${rootProject.minecraft_version}-${rootProject.mod_version}"
     mainFile.changelog = rootProject.file("CHANGELOG_LATEST.md").text

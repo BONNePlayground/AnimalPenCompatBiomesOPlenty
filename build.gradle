@@ -1,20 +1,11 @@
+// Minecraft 26.1 ships without obfuscation, so there is no remapping: the layout follows Animal Pen's 26.1 branch
+// (MultiLoader template). Fabric builds with Fabric Loom, NeoForge with ModDevGradle, and `common` compiles against
+// vanilla Minecraft (NeoForm). Each loader compiles the common sources and resources into its own jar.
 plugins {
-    // Same toolchain as the Regions Unexplored addon: Loom 1.17 needs Gradle 9, and Gradle 9 needs the new
-    // Shadow plugin.
-    id 'dev.architectury.loom' version '1.17-SNAPSHOT' apply false
-    id 'architectury-plugin' version '3.5-SNAPSHOT'
-    id 'com.gradleup.shadow' version '9.6.1' apply false
+    id 'net.fabricmc.fabric-loom' version '1.19.4' apply false
+    id 'net.neoforged.moddev' version '2.0.151' apply false
     id 'com.modrinth.minotaur' version '2.+' apply false
     id 'net.darkhax.curseforgegradle' version '1.1.26' apply false
-}
-
-architectury {
-    minecraft = project.minecraft_version
-}
-
-allprojects {
-    group = rootProject.maven_group
-    version = rootProject.mod_version
 }
 
 /**
@@ -25,15 +16,27 @@ allprojects {
 ext.generatedResources = ['common', 'fabric', 'neoforge'].collectEntries { [(it): file("${it}/src/generated")] }
 
 subprojects {
-    apply plugin: 'dev.architectury.loom'
-    apply plugin: 'architectury-plugin'
+    apply plugin: 'java-library'
+
+    group = rootProject.maven_group
+    version = rootProject.mod_version
 
     base {
-        // Jar names like `animal_pens_biomes_o_plenty_compat-fabric-1.20.1`.
+        // Jar names like `animal_pens_biomes_o_plenty_compat-fabric-26.1.2`.
         archivesName = "$rootProject.archives_name-$project.name-$rootProject.minecraft_version"
     }
 
+    java {
+        toolchain.languageVersion = JavaLanguageVersion.of(rootProject.java_version as int)
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        it.options.encoding = 'UTF-8'
+        it.options.release = rootProject.java_version as int
+    }
+
     repositories {
+        mavenCentral()
         maven {
             url "https://cursemaven.com"
             content {
@@ -46,22 +49,6 @@ subprojects {
                 includeGroup "maven.modrinth"
             }
         }
-        maven { url "https://maven.architectury.dev/" }
-    }
-
-    dependencies {
-        minecraft "net.minecraft:minecraft:$rootProject.minecraft_version"
-        mappings loom.officialMojangMappings()
-    }
-
-    java {
-        sourceCompatibility = JavaVersion.toVersion(rootProject.java_version)
-        targetCompatibility = JavaVersion.toVersion(rootProject.java_version)
-    }
-
-    tasks.withType(JavaCompile).configureEach {
-        it.options.encoding = 'UTF-8'
-        it.options.release = rootProject.java_version as int
     }
 }
 

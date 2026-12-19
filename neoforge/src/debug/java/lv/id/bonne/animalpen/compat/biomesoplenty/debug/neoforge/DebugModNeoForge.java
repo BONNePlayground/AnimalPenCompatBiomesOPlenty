@@ -9,6 +9,8 @@ package lv.id.bonne.animalpen.compat.biomesoplenty.debug.neoforge;
 
 import lv.id.bonne.animalpen.compat.biomesoplenty.debug.DebugCommands;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 
 /**
@@ -19,7 +21,8 @@ public final class DebugModNeoForge
 {
     public DebugModNeoForge()
     {
-        DebugCommands.init();
+        NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent event) ->
+            DebugCommands.register(event.getDispatcher()));
     }
 
 

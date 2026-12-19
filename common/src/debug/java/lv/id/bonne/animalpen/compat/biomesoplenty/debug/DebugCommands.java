@@ -12,7 +12,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import dev.architectury.event.events.common.CommandRegistrationEvent;
 import lv.id.bonne.animalpen.compat.biomesoplenty.registry.VariantRegistry;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -48,22 +47,13 @@ public final class DebugCommands
 
 
     /**
-     * Registers the commands. Called by the debug mod entry point of each loader.
+     * Registers {@code /animal_pens_debug biomesoplenty}. Called by the command registration event of each loader's
+     * debug mod. Other addons can add their own subcommand under the same {@code animal_pens_debug} root.
      */
-    public static void init()
-    {
-        CommandRegistrationEvent.EVENT.register((dispatcher, registry, selection) -> register(dispatcher));
-    }
-
-
-    /**
-     * Registers {@code /animal_pens_debug biomesoplenty}. Other addons can add their own subcommand under the same
-     * {@code animal_pens_debug} root.
-     */
-    private static void register(CommandDispatcher<CommandSourceStack> dispatcher)
+    public static void register(CommandDispatcher<CommandSourceStack> dispatcher)
     {
         dispatcher.register(Commands.literal("animal_pens_debug").
-            requires(source -> source.hasPermission(2)).
+            requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).
             then(Commands.literal("biomesoplenty").
                 then(Commands.literal("pens").
                     executes(context -> placePens(context.getSource())))));

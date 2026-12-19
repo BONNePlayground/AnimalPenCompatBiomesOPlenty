@@ -25,7 +25,8 @@ license="${mod_license}"
 [[dependencies."${mod_id}"]]
    modId = "animal_pen"
    type = "required"
-   versionRange = "[2.6.0,)"
+   # 2.6.0 for 26.1 registered addon blocks in the animal_pen namespace on NeoForge.
+   versionRange = "[2.6.1,)"
    ordering = "BEFORE"
    side = "BOTH"
 [[dependencies."${mod_id}"]]

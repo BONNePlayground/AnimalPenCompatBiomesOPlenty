@@ -12,7 +12,7 @@ import com.google.gson.JsonObject;
 
 import lv.id.bonne.animalpen.compat.biomesoplenty.AnimalPenCompatBiomesOPlenty;
 import lv.id.bonne.animalpen.compat.biomesoplenty.registry.VariantRegistry;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 
 
 /**
@@ -21,7 +21,7 @@ import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
  */
 public class ModLootTableProvider extends JsonFileProvider
 {
-    public ModLootTableProvider(FabricDataOutput output)
+    public ModLootTableProvider(FabricPackOutput output)
     {
         super(output);
     }

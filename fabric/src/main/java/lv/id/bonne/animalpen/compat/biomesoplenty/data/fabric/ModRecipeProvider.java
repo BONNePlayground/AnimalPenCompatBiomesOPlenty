@@ -13,8 +13,8 @@ import com.google.gson.JsonObject;
 import lv.id.bonne.animalpen.AnimalPen;
 import lv.id.bonne.animalpen.compat.biomesoplenty.AnimalPenCompatBiomesOPlenty;
 import lv.id.bonne.animalpen.compat.biomesoplenty.registry.VariantRegistry;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.minecraft.resources.ResourceLocation;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.minecraft.resources.Identifier;
 
 
 /**
@@ -23,7 +23,7 @@ import net.minecraft.resources.ResourceLocation;
  */
 public class ModRecipeProvider extends JsonFileProvider
 {
-    public ModRecipeProvider(FabricDataOutput output)
+    public ModRecipeProvider(FabricPackOutput output)
     {
         super(output);
     }
@@ -34,7 +34,7 @@ public class ModRecipeProvider extends JsonFileProvider
     {
         for (VariantRegistry variant : VariantRegistry.values())
         {
-            ResourceLocation recipeId = variant.getPenId();
+            Identifier recipeId = variant.getPenId();
 
             this.data(variant.getLoader(), "recipe", recipeId, recipe(variant));
             this.data(variant.getLoader(),
@@ -47,14 +47,13 @@ public class ModRecipeProvider extends JsonFileProvider
 
     private static JsonObject recipe(VariantRegistry variant)
     {
+        // Since 1.21.2 an ingredient is just the item id; the result is an item stack with an `id`.
         JsonObject key = new JsonObject();
-        key.add("F", item(variant.getFenceId().toString()));
-        key.add("S", item("minecraft:smooth_stone_slab"));
+        key.addProperty("F", variant.getFenceId().toString());
+        key.addProperty("S", "minecraft:smooth_stone_slab");
 
-        // Since 1.20.5 the result is an item stack with an `id`, while ingredients still use `item`.
         JsonObject result = new JsonObject();
         result.addProperty("id", variant.getPenId().toString());
-        result.addProperty("count", 1);
 
         JsonObject recipe = new JsonObject();
         recipe.addProperty("type", "minecraft:crafting_shaped");
@@ -69,7 +68,7 @@ public class ModRecipeProvider extends JsonFileProvider
     }
 
 
-    private static JsonObject advancement(ResourceLocation recipeId)
+    private static JsonObject advancement(Identifier recipeId)
     {
         JsonObject itemPredicate = new JsonObject();
         itemPredicate.add("items", array(ANIMAL_CAGE.toString()));
@@ -111,13 +110,5 @@ public class ModRecipeProvider extends JsonFileProvider
     }
 
 
-    private static JsonObject item(String id)
-    {
-        JsonObject item = new JsonObject();
-        item.addProperty("item", id);
-        return item;
-    }
-
-
-    private static final ResourceLocation ANIMAL_CAGE = AnimalPen.resourceOf("animal_cage");
+    private static final Identifier ANIMAL_CAGE = AnimalPen.resourceOf("animal_cage");
 }

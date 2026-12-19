@@ -12,13 +12,13 @@ import java.util.Optional;
 
 import lv.id.bonne.animalpen.compat.biomesoplenty.AnimalPenCompatBiomesOPlenty;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.MapColor;
 
 
 /**
- * Every Biomes O' Plenty wood with a fence on 1.21.1. Biomes O' Plenty 21.1 has the same 13 woods on Fabric and
+ * Every Biomes O' Plenty wood with a fence on 26.1. Biomes O' Plenty 26.1.2 has the same 14 woods on Fabric and
  * NeoForge, so all are {@link Loader#BOTH}; {@link #getLoader()} stays for versions where the loaders differ. Map
  * colors are the ones Biomes O' Plenty gives its planks. Blocks are looked up by id, so this class works without
  * Biomes O' Plenty classes.
@@ -28,6 +28,7 @@ import net.minecraft.world.level.material.MapColor;
  */
 public enum VariantRegistry
 {
+    ORIGIN_OAK(Loader.BOTH, MapColor.WOOD),
     FIR(Loader.BOTH, MapColor.TERRACOTTA_WHITE),
     PINE(Loader.BOTH, MapColor.TERRACOTTA_LIGHT_GREEN),
     MAPLE(Loader.BOTH, MapColor.DIRT),
@@ -71,7 +72,7 @@ public enum VariantRegistry
     /**
      * Returns the id of the animal pen block that Animal Pen registers in this mod's namespace.
      */
-    public ResourceLocation getPenId()
+    public Identifier getPenId()
     {
         return AnimalPenCompatBiomesOPlenty.resourceOf(this.getName());
     }
@@ -86,16 +87,16 @@ public enum VariantRegistry
     }
 
 
-    public ResourceLocation getPlanksId()
+    public Identifier getPlanksId()
     {
-        return ResourceLocation.fromNamespaceAndPath(AnimalPenCompatBiomesOPlenty.BIOMES_O_PLENTY,
+        return Identifier.fromNamespaceAndPath(AnimalPenCompatBiomesOPlenty.BIOMES_O_PLENTY,
             this.getWoodName() + "_planks");
     }
 
 
-    public ResourceLocation getFenceId()
+    public Identifier getFenceId()
     {
-        return ResourceLocation.fromNamespaceAndPath(AnimalPenCompatBiomesOPlenty.BIOMES_O_PLENTY,
+        return Identifier.fromNamespaceAndPath(AnimalPenCompatBiomesOPlenty.BIOMES_O_PLENTY,
             this.getWoodName() + "_fence");
     }
 
@@ -105,13 +106,13 @@ public enum VariantRegistry
      */
     public Block getPlanks()
     {
-        return BuiltInRegistries.BLOCK.get(this.getPlanksId());
+        return BuiltInRegistries.BLOCK.getValue(this.getPlanksId());
     }
 
 
-    public ResourceLocation getPlanksTexture()
+    public Identifier getPlanksTexture()
     {
-        return ResourceLocation.fromNamespaceAndPath(AnimalPenCompatBiomesOPlenty.BIOMES_O_PLENTY,
+        return Identifier.fromNamespaceAndPath(AnimalPenCompatBiomesOPlenty.BIOMES_O_PLENTY,
             "block/" + this.getWoodName() + "_planks");
     }
 
