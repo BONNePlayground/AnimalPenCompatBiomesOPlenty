@@ -100,6 +100,13 @@ repositories {
         }
     }
     maven {
+        name = "Architectury"
+        url = "https://maven.architectury.dev/"
+        content {
+            includeGroup "dev.architectury"
+        }
+    }
+    maven {
         name = "Modrinth"
         url = "https://api.modrinth.com/maven"
         content {
@@ -114,9 +121,7 @@ dependencies {
     implementation('net.sf.jopt-simple:jopt-simple:5.0.4') { version { strictly '5.0.4' } }
 
     implementation fg.deobf("curse.maven:animal-pens-1206722:${forge_animal_pen}")
-    implementation fg.deobf("curse.maven:architectury-api-419699:${forge_architectury_api}")
-
-    implementation fg.deobf("curse.maven:jei-238222:${forge_jei}")
+    implementation fg.deobf("dev.architectury:architectury-forge:${forge_architectury_api}")
 
     implementation fg.deobf("maven.modrinth:biomes-o-plenty:${forge_biomes_o_plenty}")
     implementation fg.deobf("maven.modrinth:terrablender:${forge_terrablender}")
@@ -135,6 +140,7 @@ tasks.named('processResources', ProcessResources).configure {
             loader_version_range: loader_version_range,
             mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
             mod_author: mod_author, mod_description: mod_description,
+            biomes_o_plenty_version_range: biomes_o_plenty_version_range,
     ]
 
     inputs.properties replaceProperties
@@ -187,7 +193,7 @@ modrinth {
     // Required on both the client and the server.
     environment = "client_and_server"
     uploadFile = jar
-    gameVersions = ["1.18.2"]
+    gameVersions = publish_game_versions.split(',').toList()
     loaders = ["forge"]
     dependencies {
         required.project "animalpens"
@@ -228,7 +234,7 @@ tasks.register('curseforge', TaskPublishCurseForge) {
     mainFile.changelogType = 'markdown'
     mainFile.releaseType = 'release'
 
-    mainFile.addGameVersion("1.18.2")
+    publish_game_versions.split(',').each { mainFile.addGameVersion(it) }
     mainFile.addModLoader("Forge")
     mainFile.addJavaVersion("Java 17")
     mainFile.addEnvironment("Server", "Client")

@@ -31,6 +31,6 @@ license="${mod_license}"
 [[dependencies."${mod_id}"]]
    modId = "biomesoplenty"
    mandatory = true
-   versionRange = "[16.0.0,)"
+   versionRange = "${biomes_o_plenty_version_range}"
    ordering = "BEFORE"
    side = "BOTH"

@@ -10,9 +10,9 @@ package lv.id.bonne.animalpen.compat.biomesoplenty.data;
 import lv.id.bonne.animalpen.compat.biomesoplenty.AnimalPenCompatBiomesOPlenty;
 import net.minecraft.data.DataGenerator;
 import net.minecraftforge.common.data.ExistingFileHelper;
+import net.minecraftforge.data.event.GatherDataEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.forge.event.lifecycle.GatherDataEvent;
 
 
 @Mod.EventBusSubscriber(modid = AnimalPenCompatBiomesOPlenty.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
@@ -24,21 +24,18 @@ public class DataGenerators
         DataGenerator generator = event.getGenerator();
         ExistingFileHelper helper = event.getExistingFileHelper();
 
-        if (event.includeServer())
-        {
-            generator.addProvider(new ModRecipeProvider(generator));
-            generator.addProvider(new ModLootTableProvider(generator));
+        boolean server = event.includeServer();
+        boolean client = event.includeClient();
 
-            ModBlockTagProvider blockTagProvider = new ModBlockTagProvider(generator, helper);
-            generator.addProvider(blockTagProvider);
-            generator.addProvider(new ModItemTagProvider(generator, blockTagProvider, helper));
-        }
+        generator.addProvider(server, new ModRecipeProvider(generator));
+        generator.addProvider(server, new ModLootTableProvider(generator));
 
-        if (event.includeClient())
-        {
-            generator.addProvider(new ModBlockStateProvider(generator, helper));
-            generator.addProvider(new ModItemModelProvider(generator, helper));
-            generator.addProvider(new ModLanguageProvider(generator));
-        }
+        ModBlockTagProvider blockTagProvider = new ModBlockTagProvider(generator, helper);
+        generator.addProvider(server, blockTagProvider);
+        generator.addProvider(server, new ModItemTagProvider(generator, blockTagProvider, helper));
+
+        generator.addProvider(client, new ModBlockStateProvider(generator, helper));
+        generator.addProvider(client, new ModItemModelProvider(generator, helper));
+        generator.addProvider(client, new ModLanguageProvider(generator));
     }
 }

@@ -14,7 +14,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.TextComponent;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
@@ -119,7 +119,7 @@ public final class DebugCommands
         }
 
         int count = row;
-        source.sendSuccess(new TextComponent("Placed " + count + " animal pen variants in 4 rotations."), true);
+        source.sendSuccess(Component.literal("Placed " + count + " animal pen variants in 4 rotations."), true);
 
         return count;
     }
