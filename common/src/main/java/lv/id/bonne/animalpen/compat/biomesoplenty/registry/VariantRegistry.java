@@ -61,11 +61,14 @@ public enum VariantRegistry
 
 
     /**
-     * Returns the block id path that Animal Pen gives this pen: {@code animal_pen_<wood>}.
+     * Returns the block id path that Animal Pen gives this pen: {@code animal_pen_biomesoplenty_<wood>}.
+     * <p>
+     * Animal Pen builds it from the wood type name and drops only a {@code namespace:} prefix. Since 26.1 Biomes
+     * O' Plenty names its wood types {@code biomesoplenty_<wood>} (no colon), so the prefix stays in the id.
      */
     public String getName()
     {
-        return "animal_pen_" + this.getWoodName();
+        return "animal_pen_" + AnimalPenCompatBiomesOPlenty.BIOMES_O_PLENTY + "_" + this.getWoodName();
     }
 
 
