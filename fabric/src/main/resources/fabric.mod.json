@@ -23,7 +23,7 @@
     "minecraft": "${minecraft_version_range}",
     "java": ">=${java_version}",
     "fabric-api": "*",
-    "animal_pen": ">=2.6.0",
+    "animal_pen": ">=2.6.1",
     "biomesoplenty": ">=${biomes_o_plenty_version}"
   }
 }
