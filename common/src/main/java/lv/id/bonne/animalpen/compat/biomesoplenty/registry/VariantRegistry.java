@@ -18,10 +18,10 @@ import net.minecraft.world.level.material.MapColor;
 
 
 /**
- * Every Biomes O' Plenty wood with a fence on 1.21.8. Biomes O' Plenty 21.8 has the same 14 woods on Fabric and
- * NeoForge (it is the first with origin oak blocks), so all are {@link Loader#BOTH}; {@link #getLoader()} stays for
- * versions where the loaders differ. Map colors are the ones Biomes O' Plenty gives its planks. Blocks are looked up
- * by id, so this class works without Biomes O' Plenty classes.
+ * Every Biomes O' Plenty wood with a fence on 1.21.9 and 1.21.10. Biomes O' Plenty for both has the same 14 woods
+ * on Fabric and NeoForge, so all are {@link Loader#BOTH}; {@link #getLoader()} stays for versions where the loaders
+ * differ. Map colors are the ones Biomes O' Plenty gives its planks. Blocks are looked up by id, so this class works
+ * without Biomes O' Plenty classes.
  * <p>
  * The datagen writes the files of each wood into the generated folder of its loader, so keep the loader of each
  * wood in step with the woods registered in the Fabric and NeoForge addon classes.
