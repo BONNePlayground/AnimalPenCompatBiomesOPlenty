@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "id": "animal_pens_biomes_o_plenty_compat_debug",
+  "id": "animal_pens_compat_bop_debug",
   "version": "1.0.0",
   "name": "Animal Pens: Biomes O' Plenty Compat Debug",
   "description": "Debug command for development runs. Never published.",
@@ -13,7 +13,7 @@
   },
   "depends": {
     "animal_pen": "*",
-    "animal_pens_biomes_o_plenty_compat": "*",
+    "animal_pens_compat_bop": "*",
     "biomesoplenty": "*"
   }
 }
