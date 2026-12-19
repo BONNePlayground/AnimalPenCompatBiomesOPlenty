@@ -26,7 +26,7 @@ public final class AnimalPenCompatBiomesOPlenty
      */
     public static ResourceLocation resourceOf(String path)
     {
-        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+        return new ResourceLocation(MOD_ID, path);
     }
 
 

@@ -82,7 +82,7 @@ dependencies {
 
     modImplementation "dev.architectury:architectury-neoforge:$rootProject.architectury_api_version"
 
-    modImplementation "curse.maven:animal-pens-1206722:${rootProject.neoforge_animal_pen}"
+    modImplementation "maven.modrinth:animalpens:${rootProject.neoforge_animal_pen}"
 
     modImplementation "maven.modrinth:biomes-o-plenty:${rootProject.neoforge_biomes_o_plenty}"
     modRuntimeOnly "maven.modrinth:terrablender:${rootProject.neoforge_terrablender}"

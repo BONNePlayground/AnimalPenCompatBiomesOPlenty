@@ -36,9 +36,10 @@ public class ModRecipeProvider extends JsonFileProvider
         {
             ResourceLocation recipeId = variant.getPenId();
 
-            this.data(variant.getLoader(), "recipe", recipeId, recipe(variant));
+            // Until 1.21 the data folders have plural names.
+            this.data(variant.getLoader(), "recipes", recipeId, recipe(variant));
             this.data(variant.getLoader(),
-                "advancement",
+                "advancements",
                 AnimalPenCompatBiomesOPlenty.resourceOf("recipes/misc/" + variant.getName()),
                 advancement(recipeId));
         }
