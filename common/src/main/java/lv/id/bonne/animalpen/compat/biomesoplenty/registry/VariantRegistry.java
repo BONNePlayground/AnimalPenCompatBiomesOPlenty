@@ -18,13 +18,13 @@ import net.minecraft.world.level.material.MapColor;
 
 
 /**
- * Every Biomes O' Plenty wood with a fence on 1.20.4. Biomes O' Plenty for Fabric is version 19 with 13 woods; for
- * Forge it is version 18.3, which has no empyreal wood, so {@link #EMPYREAL} is {@link Loader#FABRIC}. Map colors
- * are the ones Biomes O' Plenty gives its planks. Blocks are looked up by id, so this class works without
+ * Every Biomes O' Plenty wood with a fence on 1.21.1. Biomes O' Plenty 21.1 has the same 13 woods on Fabric and
+ * NeoForge, so all are {@link Loader#BOTH}; {@link #getLoader()} stays for versions where the loaders differ. Map
+ * colors are the ones Biomes O' Plenty gives its planks. Blocks are looked up by id, so this class works without
  * Biomes O' Plenty classes.
  * <p>
  * The datagen writes the files of each wood into the generated folder of its loader, so keep the loader of each
- * wood in step with the woods registered in the Fabric and Forge addon classes.
+ * wood in step with the woods registered in the Fabric and NeoForge addon classes.
  */
 public enum VariantRegistry
 {
@@ -40,7 +40,7 @@ public enum VariantRegistry
     MAGIC(Loader.BOTH, MapColor.COLOR_BLUE),
     UMBRAN(Loader.BOTH, MapColor.TERRACOTTA_BLUE),
     HELLBARK(Loader.BOTH, MapColor.TERRACOTTA_GRAY),
-    EMPYREAL(Loader.FABRIC, MapColor.COLOR_PURPLE);
+    EMPYREAL(Loader.BOTH, MapColor.COLOR_PURPLE);
 
 
     VariantRegistry(Loader loader, MapColor woodColor)
@@ -88,13 +88,15 @@ public enum VariantRegistry
 
     public ResourceLocation getPlanksId()
     {
-        return new ResourceLocation(AnimalPenCompatBiomesOPlenty.BIOMES_O_PLENTY, this.getWoodName() + "_planks");
+        return ResourceLocation.fromNamespaceAndPath(AnimalPenCompatBiomesOPlenty.BIOMES_O_PLENTY,
+            this.getWoodName() + "_planks");
     }
 
 
     public ResourceLocation getFenceId()
     {
-        return new ResourceLocation(AnimalPenCompatBiomesOPlenty.BIOMES_O_PLENTY, this.getWoodName() + "_fence");
+        return ResourceLocation.fromNamespaceAndPath(AnimalPenCompatBiomesOPlenty.BIOMES_O_PLENTY,
+            this.getWoodName() + "_fence");
     }
 
 
@@ -109,7 +111,7 @@ public enum VariantRegistry
 
     public ResourceLocation getPlanksTexture()
     {
-        return new ResourceLocation(AnimalPenCompatBiomesOPlenty.BIOMES_O_PLENTY,
+        return ResourceLocation.fromNamespaceAndPath(AnimalPenCompatBiomesOPlenty.BIOMES_O_PLENTY,
             "block/" + this.getWoodName() + "_planks");
     }
 
@@ -148,7 +150,7 @@ public enum VariantRegistry
     {
         BOTH,
         FABRIC,
-        FORGE
+        NEOFORGE
     }
 
 

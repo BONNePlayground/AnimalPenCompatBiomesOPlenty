@@ -12,7 +12,7 @@ import net.minecraft.resources.ResourceLocation;
 
 /**
  * Shared constants. Animal pens are registered by {@link BiomesOPlentyAnimalPenAddon}, which Animal Pen finds on
- * each loader: the {@code animal_pen} entrypoint on Fabric and the {@code @AnimalPenPlugin} annotation on Forge.
+ * each loader: the {@code animal_pen} entrypoint on Fabric and the {@code @AnimalPenPlugin} annotation on NeoForge.
  */
 public final class AnimalPenCompatBiomesOPlenty
 {
@@ -26,7 +26,7 @@ public final class AnimalPenCompatBiomesOPlenty
      */
     public static ResourceLocation resourceOf(String path)
     {
-        return new ResourceLocation(MOD_ID, path);
+        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
     }
 
 
