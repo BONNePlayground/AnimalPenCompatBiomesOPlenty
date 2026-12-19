@@ -21,6 +21,7 @@ runtime-1.8/
 run/
 build/
 src/generated/
+/common/src/generated/
 /fabric/src/generated/
 /forge/src/generated/
 /neoforge/src/generated/

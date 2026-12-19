@@ -8,7 +8,11 @@ package lv.id.bonne.animalpen.compat.biomesoplenty.debug;
 
 
 import com.mojang.brigadier.CommandDispatcher;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 
+import dev.architectury.event.events.common.CommandRegistrationEvent;
 import lv.id.bonne.animalpen.compat.biomesoplenty.registry.VariantRegistry;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -25,37 +29,36 @@ import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.RegisterCommandsEvent;
-import net.minecraftforge.fml.common.Mod;
 
 
 /**
  * Development-only commands for checking every Biomes O' Plenty animal pen.
- * It is its own mod in the {@code debug} source set, which dev runs load and the published jar never contains.
+ * It lives in {@code common/src/debug/java}, which only the {@code debug} source sets of the Fabric and Forge
+ * projects compile, so dev runs load it and the published jars never contain it.
  * <p>
- * {@code /animal_pens_debug biomesoplenty pens} builds, starting next to the player, one row per wood
- * variant: the pen in all four rotations, each standing on that variant's planks, followed by the pen item
- * dropped on the same planks. After the last row, one chest holds every pen item.
+ * {@code /animal_pens_debug biomesoplenty pens} builds, starting next to the player, one row per wood variant that
+ * the running Biomes O' Plenty has: the pen in all four rotations, each standing on that variant's planks, followed
+ * by the pen item dropped on one more planks block. After the last row, a single chest holds one of every pen.
  */
-@Mod(DebugCommands.MOD_ID)
 public final class DebugCommands
 {
-    public DebugCommands()
+    private DebugCommands()
     {
-        MinecraftForge.EVENT_BUS.addListener(DebugCommands::onRegisterCommands);
-    }
-
-
-    private static void onRegisterCommands(RegisterCommandsEvent event)
-    {
-        register(event.getDispatcher());
     }
 
 
     /**
-     * Registers {@code /animal_pens_debug biomesoplenty}. Other addons can add their own subcommand under
-     * the same {@code animal_pens_debug} root.
+     * Registers the commands. Called by the debug mod entry point of each loader.
+     */
+    public static void init()
+    {
+        CommandRegistrationEvent.EVENT.register((dispatcher, registry, selection) -> register(dispatcher));
+    }
+
+
+    /**
+     * Registers {@code /animal_pens_debug biomesoplenty}. Other addons can add their own subcommand under the same
+     * {@code animal_pens_debug} root.
      */
     private static void register(CommandDispatcher<CommandSourceStack> dispatcher)
     {
@@ -73,53 +76,61 @@ public final class DebugCommands
         BlockPos origin = BlockPos.containing(source.getPosition()).offset(2, 0, 2);
 
         int row = 0;
+        List<ItemStack> penItems = new ArrayList<>();
 
         for (VariantRegistry variant : VariantRegistry.values())
         {
+            Optional<Block> penBlock = variant.getPen();
+
+            if (penBlock.isEmpty())
+            {
+                // This loader's Biomes O' Plenty does not have the wood.
+                continue;
+            }
+
+            Block pen = penBlock.get();
             BlockPos rowStart = origin.offset(0, 0, row * SPACING);
             int column = 0;
 
             for (Direction facing : ROTATIONS)
             {
                 BlockPos base = rowStart.offset(column * SPACING, 0, 0);
-                Block pen = variant.getPen();
 
                 placeOnPlanks(level, base, variant,
                     pen.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, facing));
                 column++;
             }
 
-            // The pen item lies on the variant's planks at the end of the row.
+            // The pen item lying on the variant's planks.
             BlockPos itemBase = rowStart.offset(column * SPACING, 0, 0);
             placeOnPlanks(level, itemBase, variant, Blocks.AIR.defaultBlockState());
+            dropItem(level, itemBase.above(), new ItemStack(pen.asItem()));
 
-            ItemEntity item = new ItemEntity(level,
-                itemBase.getX() + 0.5, itemBase.getY() + 1, itemBase.getZ() + 0.5,
-                new ItemStack(variant.getPen().asItem()));
-            item.setDeltaMovement(Vec3.ZERO);
-            level.addFreshEntity(item);
-
+            penItems.add(new ItemStack(pen.asItem()));
             row++;
         }
 
-        // One chest after the last row with every pen item.
-        BlockPos chestPos = origin.offset(0, 0, row * SPACING);
-        level.setBlock(chestPos, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.SOUTH),
-            Block.UPDATE_ALL);
-        level.setBlock(chestPos.above(), Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        int count = row;
 
-        if (level.getBlockEntity(chestPos) instanceof ChestBlockEntity chest)
+        // One chest with every pen, after the last row.
+        if (!penItems.isEmpty())
         {
-            int slot = 0;
+            BlockPos chestPos = origin.offset(0, 0, row * SPACING);
+            level.setBlock(chestPos,
+                Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.SOUTH),
+                Block.UPDATE_ALL);
+            level.setBlock(chestPos.above(), Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
 
-            for (VariantRegistry variant : VariantRegistry.values())
+            if (level.getBlockEntity(chestPos) instanceof ChestBlockEntity chest)
             {
-                chest.setItem(slot++, new ItemStack(variant.getPen().asItem()));
+                for (int slot = 0; slot < penItems.size() && slot < chest.getContainerSize(); slot++)
+                {
+                    chest.setItem(slot, penItems.get(slot));
+                }
             }
         }
 
-        int count = row;
-        source.sendSuccess(Component.literal("Placed " + count + " animal pen variants in 4 rotations."), true);
+        source.sendSuccess(() -> Component.literal("Placed " + count + " animal pen variants in 4 rotations."), true);
 
         return count;
     }
@@ -138,7 +149,18 @@ public final class DebugCommands
     }
 
 
-    public static final String MOD_ID = "animal_pens_biomes_o_plenty_compat_debug";
+    /**
+     * Drops {@code stack} in the middle of {@code pos} as an item that stays in place and does not despawn, so it
+     * keeps showing the item model.
+     */
+    private static void dropItem(ServerLevel level, BlockPos pos, ItemStack stack)
+    {
+        ItemEntity item = new ItemEntity(level, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, stack);
+        item.setDeltaMovement(Vec3.ZERO);
+        item.setUnlimitedLifetime();
+        level.addFreshEntity(item);
+    }
+
 
     private static final Direction[] ROTATIONS =
         { Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST };

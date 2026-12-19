@@ -1,0 +1,70 @@
+plugins {
+    id 'dev.architectury.loom' version '1.9-SNAPSHOT' apply false
+    id 'architectury-plugin' version '3.4-SNAPSHOT'
+    id 'com.github.johnrengelman.shadow' version '8.1.1' apply false
+    id 'com.modrinth.minotaur' version '2.+' apply false
+    id 'net.darkhax.curseforgegradle' version '1.1.26' apply false
+}
+
+architectury {
+    minecraft = project.minecraft_version
+}
+
+allprojects {
+    group = rootProject.maven_group
+    version = rootProject.mod_version
+}
+
+/**
+ * Generated resource folders, one per project: `common/src/generated` (both loaders), `fabric/src/generated` and
+ * `forge/src/generated` (woods that only that loader's Biomes O' Plenty has). The Fabric datagen writes all three
+ * (output folder is the common one). They are git-ignored, so run `gradlew :fabric:runDatagen` before building.
+ */
+ext.generatedResources = ['common', 'fabric', 'forge'].collectEntries { [(it): file("${it}/src/generated")] }
+
+subprojects {
+    apply plugin: 'dev.architectury.loom'
+    apply plugin: 'architectury-plugin'
+
+    base {
+        // Jar names like `animal_pens_biomes_o_plenty_compat-fabric-1.20.1`.
+        archivesName = "$rootProject.archives_name-$project.name-$rootProject.minecraft_version"
+    }
+
+    repositories {
+        maven {
+            url "https://cursemaven.com"
+            content {
+                includeGroup "curse.maven"
+            }
+        }
+        maven {
+            url "https://api.modrinth.com/maven"
+            content {
+                includeGroup "maven.modrinth"
+            }
+        }
+        maven { url "https://maven.architectury.dev/" }
+    }
+
+    dependencies {
+        minecraft "net.minecraft:minecraft:$rootProject.minecraft_version"
+        mappings loom.officialMojangMappings()
+    }
+
+    java {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        it.options.encoding = 'UTF-8'
+        it.options.release = 17
+    }
+}
+
+tasks.register('cleanGenerated', Delete) {
+    group = 'build'
+    description = 'Deletes the resources written by the Fabric datagen.'
+    delete generatedResources.values()
+}

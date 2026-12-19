@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${version}",
+  "name": "${mod_name}",
+  "description": "${mod_description}",
+  "authors": ["${mod_author}"],
+  "contact": {
+    "issues": "https://github.com/BONNePlayground/AnimalPenCompatBiomesOPlenty/issues"
+  },
+  "license": "GPL-3.0",
+  "environment": "*",
+  "entrypoints": {
+    "animal_pen": [
+      "lv.id.bonne.animalpen.compat.biomesoplenty.fabric.FabricBiomesOPlentyAddon"
+    ],
+    "fabric-datagen": [
+      "lv.id.bonne.animalpen.compat.biomesoplenty.data.fabric.BiomesOPlentyDataGenerator"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=${fabric_loader_version}",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=17",
+    "fabric": "*",
+    "animal_pen": ">=2.6.0",
+    "biomesoplenty": ">=${biomes_o_plenty_version}"
+  }
+}
