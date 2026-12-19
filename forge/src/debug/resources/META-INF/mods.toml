@@ -4,26 +4,26 @@ loaderVersion="[49,)"
 license="GNU GPL 3.0"
 
 [[mods]]
-modId="animal_pens_biomes_o_plenty_compat_debug"
+modId="animal_pens_compat_bop_debug"
 version="1.0.0"
 displayName="Animal Pens: Biomes O' Plenty Compat Debug"
 description='''Debug command for development runs. Never published.'''
 
-[[dependencies.animal_pens_biomes_o_plenty_compat_debug]]
+[[dependencies.animal_pens_compat_bop_debug]]
     modId="animal_pen"
     mandatory=true
     versionRange="*"
     ordering="AFTER"
     side="BOTH"
 
-[[dependencies.animal_pens_biomes_o_plenty_compat_debug]]
-    modId="animal_pens_biomes_o_plenty_compat"
+[[dependencies.animal_pens_compat_bop_debug]]
+    modId="animal_pens_compat_bop"
     mandatory=true
     versionRange="*"
     ordering="AFTER"
     side="BOTH"
 
-[[dependencies.animal_pens_biomes_o_plenty_compat_debug]]
+[[dependencies.animal_pens_compat_bop_debug]]
     modId="biomesoplenty"
     mandatory=true
     versionRange="*"
