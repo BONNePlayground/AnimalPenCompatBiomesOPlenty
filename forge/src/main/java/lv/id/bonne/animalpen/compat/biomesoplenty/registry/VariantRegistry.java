@@ -84,19 +84,19 @@ public enum VariantRegistry
 
     public ResourceLocation getPlanksId()
     {
-        return new ResourceLocation(AnimalPenCompatBiomesOPlenty.BIOMES_O_PLENTY, this.getWoodName() + "_planks");
+        return ResourceLocation.fromNamespaceAndPath(AnimalPenCompatBiomesOPlenty.BIOMES_O_PLENTY, this.getWoodName() + "_planks");
     }
 
 
     public ResourceLocation getFenceId()
     {
-        return new ResourceLocation(AnimalPenCompatBiomesOPlenty.BIOMES_O_PLENTY, this.getWoodName() + "_fence");
+        return ResourceLocation.fromNamespaceAndPath(AnimalPenCompatBiomesOPlenty.BIOMES_O_PLENTY, this.getWoodName() + "_fence");
     }
 
 
     public ResourceLocation getPlanksTexture()
     {
-        return new ResourceLocation(AnimalPenCompatBiomesOPlenty.BIOMES_O_PLENTY,
+        return ResourceLocation.fromNamespaceAndPath(AnimalPenCompatBiomesOPlenty.BIOMES_O_PLENTY,
             "block/" + this.getWoodName() + "_planks");
     }
 

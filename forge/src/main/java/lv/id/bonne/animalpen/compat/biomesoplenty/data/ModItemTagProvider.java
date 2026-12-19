@@ -29,7 +29,7 @@ public class ModItemTagProvider extends ItemTagsProvider
         TagsProvider<Block> blockTags,
         @Nullable ExistingFileHelper existingFileHelper)
     {
-        super(output, lookup, blockTags, AnimalPenCompatBiomesOPlenty.MOD_ID, existingFileHelper);
+        super(output, lookup, blockTags.contentsGetter(), AnimalPenCompatBiomesOPlenty.MOD_ID, existingFileHelper);
     }
 
 
