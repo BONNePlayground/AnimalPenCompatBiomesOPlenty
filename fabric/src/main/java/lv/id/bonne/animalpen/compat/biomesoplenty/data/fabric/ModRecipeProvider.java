@@ -47,14 +47,13 @@ public class ModRecipeProvider extends JsonFileProvider
 
     private static JsonObject recipe(VariantRegistry variant)
     {
+        // Since 1.21.2 an ingredient is just the item id; the result is an item stack with an `id`.
         JsonObject key = new JsonObject();
-        key.add("F", item(variant.getFenceId().toString()));
-        key.add("S", item("minecraft:smooth_stone_slab"));
+        key.addProperty("F", variant.getFenceId().toString());
+        key.addProperty("S", "minecraft:smooth_stone_slab");
 
-        // Since 1.20.5 the result is an item stack with an `id`, while ingredients still use `item`.
         JsonObject result = new JsonObject();
         result.addProperty("id", variant.getPenId().toString());
-        result.addProperty("count", 1);
 
         JsonObject recipe = new JsonObject();
         recipe.addProperty("type", "minecraft:crafting_shaped");
@@ -108,14 +107,6 @@ public class ModRecipeProvider extends JsonFileProvider
         advancement.add("requirements", requirements);
 
         return advancement;
-    }
-
-
-    private static JsonObject item(String id)
-    {
-        JsonObject item = new JsonObject();
-        item.addProperty("item", id);
-        return item;
     }
 
 

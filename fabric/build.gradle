@@ -87,7 +87,7 @@ dependencies {
     modImplementation "net.fabricmc.fabric-api:fabric-api:$rootProject.fabric_api_version"
     modImplementation "dev.architectury:architectury-fabric:$rootProject.architectury_api_version"
 
-    modImplementation "curse.maven:animal-pens-1206722:${rootProject.fabric_animal_pen}"
+    modImplementation "maven.modrinth:animalpens:${rootProject.fabric_animal_pen}"
 
     modImplementation "maven.modrinth:biomes-o-plenty:${rootProject.fabric_biomes_o_plenty}"
     modRuntimeOnly "maven.modrinth:terrablender:${rootProject.fabric_terrablender}"
