@@ -18,7 +18,7 @@ import net.minecraft.world.level.material.MapColor;
 
 
 /**
- * Every Biomes O' Plenty wood with a fence on 26.2. Biomes O' Plenty 26.2 has the same 14 woods on Fabric and
+ * Every Biomes O' Plenty wood with a fence on 26.3. Biomes O' Plenty 26.3 has the same 14 woods on Fabric and
  * NeoForge, so all are {@link Loader#BOTH}; {@link #getLoader()} stays for versions where the loaders differ. Map
  * colors are the ones Biomes O' Plenty gives its planks. Blocks are looked up by id, so this class works without
  * Biomes O' Plenty classes.
